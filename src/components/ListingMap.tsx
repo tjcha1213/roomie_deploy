@@ -38,15 +38,14 @@ export default function ListingMap({ listings, selectedId, onSelect }: Props) {
     });
     mapRef.current = map;
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
     }).addTo(map);
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.control
       .attribution({ position: 'bottomleft', prefix: false })
-      .addAttribution('© OpenStreetMap · © CARTO')
+      .addAttribution('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>')
       .addTo(map);
 
     if (listings.length > 0) {
