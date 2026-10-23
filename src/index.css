@@ -3727,3 +3727,49 @@ img {
   justify-content: center;
   border: 2px solid var(--surface);
 }
+
+
+/* Map UI refinement: quiet basemap and clearer price selection. */
+.home-map,
+.leaflet-container {
+  background: #e7ebea;
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(0.78) saturate(0.38) brightness(1.08) contrast(0.88);
+}
+
+.leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+}
+
+.leaflet-control-zoom a {
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #202631 !important;
+}
+
+.leaflet-control-attribution {
+  padding: 2px 6px !important;
+  border-radius: 0 8px 0 0;
+  background: rgba(255, 255, 255, 0.88) !important;
+}
+
+.map-pin {
+  padding: 5px 10px;
+  border-color: rgba(31, 41, 55, 0.14);
+  background: rgba(255, 255, 255, 0.97);
+  color: #202631;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+}
+
+.map-pin.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.92),
+    0 8px 20px color-mix(in srgb, var(--primary) 30%, transparent);
+}

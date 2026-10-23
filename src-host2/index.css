@@ -7264,3 +7264,106 @@ img {
     display: none;
   }
 }
+
+
+/* Map UI refinement: quiet basemap and simplified status hierarchy. */
+.host-map-frame,
+.home-map,
+.leaflet-container {
+  background: #e7ebea;
+}
+
+.host-map-frame {
+  border-color: rgba(31, 41, 55, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(0.78) saturate(0.38) brightness(1.08) contrast(0.88);
+}
+
+.leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.1) !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #202631 !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: 0 !important;
+}
+
+.leaflet-control-attribution {
+  padding: 2px 6px !important;
+  border-radius: 0 8px 0 0;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #5f6875;
+}
+
+.host-map-pin {
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: #202631 !important;
+  border-color: rgba(31, 41, 55, 0.16);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+}
+
+.host-map-pin::after {
+  border-top-color: #ffffff !important;
+}
+
+.host-map-pin.pin-active {
+  border-color: #22a06b;
+}
+
+.host-map-pin.pin-occupied {
+  border-color: var(--primary);
+}
+
+.host-map-pin.pin-draft {
+  border-color: #98a2b3;
+}
+
+.host-map-pin.active {
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.94),
+    0 8px 20px color-mix(in srgb, var(--primary) 26%, transparent);
+}
+
+.host-map-badge {
+  gap: 6px;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  background: #ffffff !important;
+  color: #344054 !important;
+}
+
+.host-map-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #98a2b3;
+}
+
+.host-map-badge.is-active::before {
+  background: #22a06b;
+}
+
+.host-map-badge.is-occupied::before {
+  background: var(--primary);
+}
+
+.host-map-badge.is-draft::before {
+  background: #98a2b3;
+}

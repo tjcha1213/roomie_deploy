@@ -4224,3 +4224,96 @@ img {
   font-weight: 700;
   box-shadow: 0 8px 16px color-mix(in srgb, var(--primary) 18%, transparent);
 }
+
+
+/* Map UI refinement: quiet basemap, clear hierarchy, explicit view controls. */
+.home-map,
+.leaflet-container {
+  background: #e7ebea;
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(0.78) saturate(0.38) brightness(1.08) contrast(0.88);
+}
+
+.leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.1) !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #202631 !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: 0 !important;
+}
+
+.leaflet-control-attribution {
+  padding: 2px 6px !important;
+  border-radius: 0 8px 0 0;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #5f6875;
+}
+
+.leaflet-control-attribution a {
+  color: #4f5a67;
+}
+
+.map-pin {
+  padding: 5px 10px;
+  border-color: rgba(31, 41, 55, 0.14);
+  background: rgba(255, 255, 255, 0.97);
+  color: #202631;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+}
+
+.map-pin.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.92),
+    0 8px 20px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.home-sheet.peek .home-sheet-head,
+.home-sheet.mid .home-sheet-head {
+  justify-content: space-between;
+  text-align: left;
+}
+
+.home-list-view-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(31, 41, 55, 0.12);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #202631;
+  font-size: 12px;
+  font-weight: 750;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+  touch-action: manipulation;
+}
+
+.home-list-view-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--primary);
+}
+
+.home-list-view-pill:active {
+  transform: scale(0.97);
+}
